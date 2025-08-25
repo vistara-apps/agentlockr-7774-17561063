@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 210 100% 50%;
+    --accent: 160 80% 50%;
+    --bg: 210 30% 5% / 0.9;
+    --surface: 210 30% 10% / 0.9;
+    --text-primary: 0 0% 95%;
+    --text-secondary: 0 0% 70%;
+  }
+  
+  body {
+    @apply bg-bg text-text-primary;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-md transition-colors font-semibold;
+  }
+  
+  .btn-accent {
+    @apply bg-accent hover:bg-accent/90 text-white px-4 py-2 rounded-md transition-colors font-semibold;
+  }
+  
+  .card {
+    @apply bg-surface border border-white/10 rounded-lg p-6 shadow-card;
+  }
+  
+  .input-field {
+    @apply bg-surface border border-white/20 rounded-md px-3 py-2 text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none;
+  }
+  
+  .display {
+    @apply text-2xl font-bold;
+  }
+  
+  .heading {
+    @apply text-xl font-semibold;
+  }
+  
+  .body {
+    @apply text-base leading-relaxed;
+  }
+  
+  .caption {
+    @apply text-sm text-text-secondary;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
